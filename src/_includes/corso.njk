@@ -30,7 +30,7 @@ layout: base.njk
 <div class="wrap" style="max-width:1080px">
 <div class="schedule">
   {%- for o in orari %}
-  <div class="slot"{% if o.foto %} style="background-image:url('{{ o.foto }}')"{% endif %}>
+  <div class="slot"{% if o.foto %} style="background-image:url('{{ o.foto | url }}')"{% endif %}>
     <div class="info">
       <h3>{{ o.nome }}</h3>
       {%- if o.luogo %}<p class="place">{{ o.luogo }}</p>{% endif %}

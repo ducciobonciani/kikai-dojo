@@ -1,9 +1,13 @@
 import { load as yamlLoad } from "js-yaml";
 import markdownIt from "markdown-it";
+import { HtmlBasePlugin } from "@11ty/eleventy";
 
 export default function (eleventyConfig) {
   const md = markdownIt({ html: true, breaks: true, typographer: false });
   eleventyConfig.setLibrary("md", md);
+
+  // Rewrites /absolute links so the site also works under a sub-path (e.g. user.github.io/kikai-dojo/)
+  eleventyConfig.addPlugin(HtmlBasePlugin);
 
   eleventyConfig.addDataExtension("yml,yaml", (contents) => yamlLoad(contents));
   eleventyConfig.addFilter("md", (text) => (text ? md.render(String(text)) : ""));
@@ -16,6 +20,7 @@ export default function (eleventyConfig) {
 
   return {
     dir: { input: "src", output: "_site" },
+    pathPrefix: process.env.PATH_PREFIX || "/",
     markdownTemplateEngine: false,
     htmlTemplateEngine: "njk",
   };
