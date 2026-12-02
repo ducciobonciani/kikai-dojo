@@ -33,7 +33,6 @@ script: /gallery.js
     <img src="{{ f }}" alt="{{ g.titolo }} {{ loop.index }}"{% if not loop.first %} loading="lazy"{% endif %}>
     {%- endfor %}
   </button>
-  <figcaption>{{ g.titolo }}</figcaption>
 </figure>
 {%- endif %}
 {%- endfor %}

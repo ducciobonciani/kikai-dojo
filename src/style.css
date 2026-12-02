@@ -156,7 +156,6 @@ main { animation: fade-in .6s ease both; }
 .fade-box .slides { position: relative; display: block; width: 100%; aspect-ratio: 4/3; padding: 0; border: 0; background: #ddd; cursor: zoom-in; overflow: hidden; }
 .fade-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.5s ease-in-out; }
 .fade-box img.on { opacity: 1; }
-.fade-box figcaption { font-family: var(--serif, inherit); font-size: 1.6rem; text-align: center; margin-top: .8rem; }
 .lightbox { position: fixed; inset: 0; background: rgba(10,10,12,.92); display: none; align-items: center; justify-content: center; z-index: 100; }
 .lightbox.open { display: flex; }
 .lightbox img { max-width: 92vw; max-height: 88vh; object-fit: contain; }
