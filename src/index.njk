@@ -1,19 +1,198 @@
 ---
-layout: base.njk
-titolo: Home
-senza_menu: true
 permalink: /
-eleventyComputed:
-  descrizione: "{{ home.descrizione_google }}"
 ---
-{% from "icone.njk" import social %}
-<section class="hero" style="--hero:url('{{ home.sfondo | url }}')">
-  <h1 class="title"><span>KiKai</span><img class="logo" src="/img/logo.png" alt=""><span>Dojo</span></h1>
-  <p class="tagline">{{ sito.sottotitolo }}</p>
+{% from "icone.njk" import social %}<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ home.titolo_google }}</title>
+<meta name="description" content="{{ home.descrizione_google }}">
+<link rel="canonical" href="{{ sito.url }}/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="{{ sito.url }}/">
+<meta property="og:title" content="{{ home.titolo_google }}">
+<meta property="og:description" content="{{ home.descrizione_google }}">
+<meta property="og:image" content="{{ sito.url }}/img/chisiamo-gruppo.jpg">
+<meta name="geo.region" content="IT-FI">
+<meta name="geo.placename" content="Sieci, Pontassieve">
+<meta name="geo.position" content="{{ contatti.mappa.latitudine }};{{ contatti.mappa.longitudine }}">
+<meta name="ICBM" content="{{ contatti.mappa.latitudine }}, {{ contatti.mappa.longitudine }}">
+{% include "schema.njk" %}
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+{%- set corsi = collections.corsi | sort(false, false, 'data.ordine') %}
+{%- set menu = [["corsi", "Corsi"], ["chisiamo", "Chi siamo"], ["progetti", "Progetti"], ["contatti", "Contatti"]] %}
+
+<header class="top">
+  <a class="brand" href="#inizio"><img src="/img/logo.png" alt="">{{ sito.nome }}</a>
   <nav>
-    {%- for v in menu %}
-    <a href="{{ v.url }}">{{ v.nome }}</a>
-    {%- endfor %}
+    {%- for m in menu %}<a href="#{{ m[0] }}">{{ m[1] }}</a>{% endfor %}
   </nav>
-  {{ social(sito) }}
+</header>
+
+<section class="hero" id="inizio" style="--hero:url('{{ home.sfondo | url }}')">
+  <h1><span>KiKai</span><img src="/img/logo.png" alt=""><span>Dojo</span></h1>
+  <p class="tagline">{{ sito.sottotitolo }}</p>
+  <a class="btn" href="#corsi">Scopri i corsi</a>
+  <a class="down" href="#corsi" aria-label="Scorri giù"></a>
 </section>
+
+<section id="corsi" class="block">
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="eyebrow">I corsi</p>
+      <h2>Pratiche</h2>
+      {%- if home.zona %}<p class="sub">{{ home.zona }}</p>{% endif %}
+    </header>
+    {%- for c in corsi %}
+    {%- set d = c.data %}{% set i = d.insegnante %}
+    <article class="course tint-{{ d.colore }} reveal">
+      <div class="pic"><img src="{{ d.foto_scheda }}" alt="{{ d.titolo }} al KiKai Dojo di Sieci (Firenze)" loading="lazy"></div>
+      <div class="txt">
+        <h3>{{ d.titolo }}</h3>
+        <div class="intro">{{ d.descrizione_breve | md | safe }}</div>
+        <ul class="hours">
+          {%- for o in d.orari %}
+          <li>
+            <strong>{{ o.nome }}</strong>
+            <span>{% for q in o.quando %}{{ q.giorno }} · {{ q.ora }}{% if not loop.last %}<br>{% endif %}{% endfor %}</span>
+            {%- if o.luogo %}<small>{{ o.luogo }}</small>{% endif %}
+          </li>
+          {%- endfor %}
+        </ul>
+        <details>
+          <summary>Approfondisci</summary>
+          <div class="more">{{ c.content | safe }}</div>
+        </details>
+        {%- if i and i.nome %}
+        <div class="teacher">
+          {%- if i.foto %}<img src="{{ i.foto }}" alt="{{ i.nome }}" loading="lazy">{% endif %}
+          <p><strong>{{ i.nome }}</strong><br>{{ i.ruolo }}</p>
+          {%- if i.email %}<a class="btn small" href="mailto:{{ i.email }}?subject={{ (i.oggetto_email or ('Info corsi ' + d.titolo)) | urlencode }}">Scrivi</a>{% endif %}
+        </div>
+        {%- endif %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+{%- set s = chisiamo %}
+<section id="chisiamo" class="block mist">
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="eyebrow">Chi siamo</p>
+      <h2>{{ s.titolo }}</h2>
+    </header>
+    {%- if s.foto_principale %}<img class="wide reveal" src="{{ s.foto_principale }}" alt="Il gruppo del KiKai Dojo, Sieci (Firenze)" loading="lazy">{% endif %}
+    <div class="story reveal">
+      <div>{{ s.testo | md | safe }}</div>
+      <div>
+        {%- if s.sottotitolo %}<p class="lead">{{ s.sottotitolo }}</p>{% endif %}
+        <details>
+          <summary>Continua a leggere</summary>
+          {{ s.testo_2 | md | safe }}
+        </details>
+      </div>
+    </div>
+    {%- if s.citazione %}<blockquote class="reveal">{{ s.citazione }}</blockquote>{% endif %}
+    <div class="fade-boxes reveal">
+      {%- for g in [{ t: "Galleria", foto: s.galleria }, { t: "La sede", foto: s.sede }] %}
+      {%- if g.foto and g.foto.length %}
+      <button type="button" class="slides" aria-label="{{ g.t }}: apri le foto">
+        {%- for f in g.foto %}<img src="{{ f }}" alt="{{ g.t }} {{ loop.index }}">{% endfor %}
+      </button>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="progetti" class="block">
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="eyebrow">Progetti</p>
+      <h2>Oltre la pratica</h2>
+      <div class="sub">{{ progetti.introduzione | md | safe }}</div>
+    </header>
+    <div class="projects">
+      {%- for p in progetti.progetti %}
+      <article class="project reveal">
+        {%- if p.immagine %}<img src="{{ p.immagine }}" alt="{{ p.titolo }}" loading="lazy">{% endif %}
+        <h3>{{ p.titolo }}</h3>
+        <div class="testo">{{ p.testo | md | safe }}</div>
+        <div class="actions">
+          {%- if p.bottone_testo and p.bottone_link %}
+          <a class="btn small" href="{{ p.bottone_link }}"{% if 'http' in p.bottone_link %} target="_blank" rel="noopener"{% endif %}>{{ p.bottone_testo }}</a>
+          {%- endif %}
+          {%- if p.link_testo and p.link %}
+          <a class="link" href="{{ p.link }}"{% if 'http' in p.link or '/files/' in p.link %} target="_blank" rel="noopener"{% endif %}>{{ p.link_testo }} →</a>
+          {%- endif %}
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- set k = contatti %}
+<section id="contatti" class="block">
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="eyebrow">Contatti</p>
+      <h2>Vieni a trovarci</h2>
+    </header>
+    <div class="contacts reveal">
+      <div>
+        {%- for x in k.sedi %}
+        <h3>{{ x.nome }}</h3>
+        <p>{{ x.indirizzo | escape | nl2br | safe }}</p>
+        {%- endfor %}
+      </div>
+      <div>
+        {%- for x in k.contatti %}
+        <h3>{{ x.corso }}</h3>
+        <p>
+          {%- if x.telefono %}<a href="tel:+39{{ x.telefono | replace(' ', '') }}">{{ x.telefono }}</a><br>{% endif %}
+          {%- if x.email %}<a href="mailto:{{ x.email }}">{{ x.email }}</a>{% endif %}
+        </p>
+        {%- endfor %}
+      </div>
+      {%- if k.cinque_per_mille.mostra %}
+      <div class="box5x1000">
+        <p>Sostienici con il</p>
+        <p class="big">5 x 1000</p>
+        <p>Nella dichiarazione scrivi<br><strong>{{ k.cinque_per_mille.nome }}</strong><br>Codice fiscale <strong>{{ k.cinque_per_mille.codice_fiscale }}</strong></p>
+      </div>
+      {%- endif %}
+    </div>
+    {%- if k.mappa.mostra %}
+    {%- set lat = k.mappa.latitudine %}{% set lon = k.mappa.longitudine %}
+    <iframe class="map reveal" loading="lazy" title="Mappa della sede" src="https://www.openstreetmap.org/export/embed.html?bbox={{ lon - 0.0085 }}%2C{{ lat - 0.005 }}%2C{{ lon + 0.0085 }}%2C{{ lat + 0.005 }}&amp;layer=mapnik&amp;marker={{ lat }}%2C{{ lon }}"></iframe>
+    {%- endif %}
+  </div>
+</section>
+
+<footer class="foot">
+  {{ social(sito) }}
+  <p class="name">{{ sito.nome_associazione }}</p>
+  <p>{{ sito.sottotitolo }} · {{ sito.indirizzo_footer }}</p>
+  {%- if home.comuni %}<p class="areas">Corsi per Firenze e dintorni: {{ home.comuni | join(", ") }}</p>{% endif %}
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Foto">
+  <button class="close" type="button" aria-label="Chiudi">×</button>
+  <button class="prev" type="button" aria-label="Precedente">‹</button>
+  <img alt="">
+  <button class="next" type="button" aria-label="Successiva">›</button>
+</div>
+<script src="/main.js" defer></script>
+</body>
+</html>

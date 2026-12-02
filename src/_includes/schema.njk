@@ -1,0 +1,38 @@
+{#- Structured data so Google can show the Dojo in local results (map, address, phone) -#}
+{%- set sede = contatti.sedi[0] -%}
+{%- set capo = contatti.contatti[0] -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "@id": "{{ sito.url }}/#dojo",
+  "name": {{ sito.nome_associazione | dump | safe }},
+  "alternateName": {{ sito.nome | dump | safe }},
+  "description": {{ home.descrizione_google | dump | safe }},
+  "url": "{{ sito.url }}/",
+  "logo": "{{ sito.url }}/img/logo.png",
+  "image": "{{ sito.url }}/img/chisiamo-gruppo.jpg",
+  "telephone": "+39 {{ capo.telefono }}",
+  "email": {{ capo.email | dump | safe }},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Via Luigi Einaudi 4B",
+    "addressLocality": "Sieci, Pontassieve",
+    "postalCode": "50065",
+    "addressRegion": "FI",
+    "addressCountry": "IT"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": {{ contatti.mappa.latitudine }}, "longitude": {{ contatti.mappa.longitudine }} },
+  "areaServed": [{% for c in home.comuni %}{ "@type": "City", "name": {{ c | dump | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}],
+  "sameAs": [{{ sito.instagram | dump | safe }}, {{ sito.facebook | dump | safe }}, {{ sito.youtube | dump | safe }}],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Corsi",
+    "itemListElement": [
+      {%- for c in collections.corsi | sort(false, false, 'data.ordine') %}
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ (c.data.titolo + " a Sieci (Firenze)") | dump | safe }}, "description": {{ c.data.descrizione_breve | striptags | dump | safe }} } }{% if not loop.last %},{% endif %}
+      {%- endfor %}
+    ]
+  }
+}
+</script>

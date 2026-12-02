@@ -1,0 +1,29 @@
+---
+# Old page addresses (Wix and the multi-page site) now point to the sections of the single page
+pagination:
+  data: vecchi
+  size: 1
+  alias: r
+vecchi:
+  - { da: corsi, a: corsi }
+  - { da: karate, a: corsi }
+  - { da: taiko, a: corsi }
+  - { da: danze, a: corsi }
+  - { da: meditazione, a: corsi }
+  - { da: chisiamo, a: chisiamo }
+  - { da: progetti, a: progetti }
+  - { da: contatti, a: contatti }
+permalink: "/{{ r.da }}/"
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>KiKai Dojo</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ sito.url }}/#{{ r.a }}">
+<meta http-equiv="refresh" content="0; url=../#{{ r.a }}">
+</head>
+<body><a href="../#{{ r.a }}">Vai alla pagina</a></body>
+</html>

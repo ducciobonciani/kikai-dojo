@@ -13,7 +13,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("md", (text) => (text ? md.render(String(text)) : ""));
   eleventyConfig.addFilter("nl2br", (text) => String(text || "").replace(/\n/g, "<br>"));
 
-  for (const p of ["src/img", "src/files", "src/style.css", "src/gallery.js", "src/favicon.png", "src/robots.txt"]) {
+  for (const p of ["src/img", "src/files", "src/style.css", "src/main.js", "src/favicon.png", "src/robots.txt"]) {
     eleventyConfig.addPassthroughCopy(p);
   }
   eleventyConfig.ignores.add("src/README.md");

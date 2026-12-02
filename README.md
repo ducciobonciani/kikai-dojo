@@ -1,14 +1,8 @@
 # KiKai Dojo website
 
-Static site built with [Eleventy](https://www.11ty.dev/) and edited through [Pages CMS](https://pagescms.org/).
+Single-page website of KiKai Dojo, built with Eleventy. Content lives in `src/_data/*.yml` and `src/corsi/*.md` and can be edited with [Pages CMS](https://pagescms.org) (see `.pages.yml`).
 
-- Content: `src/_data/*.yml` (pages) and `src/corsi/*.md` (one file per course)
-- Templates: `src/_includes/`, `src/*.njk` · Styles: `src/style.css`
-- Images: `src/img/` · Documents: `src/files/`
-- CMS forms: `.pages.yml`
+- `npm start` – local preview with live reload
+- `npm run build` – build into `_site/`
 
-```sh
-npm install
-npm start        # dev server on http://localhost:8765
-npm run build    # output in _site/
-```
+Pushing to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml`.

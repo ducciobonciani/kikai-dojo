@@ -100,7 +100,13 @@ content:
         path: src/_data/home.yml
         fields:
           - { name: sfondo, label: Foto di sfondo, type: image }
-          - { name: descrizione_google, label: Descrizione per Google, type: text }
+          - { name: titolo_google, label: Titolo per Google, type: string, description: "Compare nei risultati di ricerca. Meglio sotto i 65 caratteri, con il nome del paese." }
+          - { name: descrizione_google, label: Descrizione per Google, type: text, description: "Due frasi con cosa si fa e dove (Sieci, Pontassieve, Firenze)." }
+          - { name: zona, label: Frase sotto il titolo dei corsi, type: text }
+          - name: comuni
+            label: Zone servite (per Google)
+            type: string
+            list: true
 
       - name: chisiamo
         label: Chi siamo
