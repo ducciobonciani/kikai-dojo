@@ -1,0 +1,51 @@
+---
+layout: base.njk
+titolo: Chi siamo
+descrizione: "La storia del KiKai Dojo, associazione fondata nel 1995 dal Maestro Daniele Agresti: Karate, Taiko, Danze e il gruppo performer Sayurishindo."
+permalink: /chisiamo/
+script: /gallery.js
+---
+{%- set c = chisiamo %}
+<section class="bg-mist">
+<div class="wrap" style="max-width:1220px;padding-top:2rem">
+  {%- if c.foto_principale %}
+  <img src="{{ c.foto_principale }}" alt="Il gruppo KiKai Dojo" style="width:100%;aspect-ratio:3.15/1;object-fit:cover">
+  {%- endif %}
+  <div class="narrow center" style="margin-top:4rem">
+    <h1 class="page-title">{{ c.titolo }}</h1>
+    <hr class="rule">
+    {{ c.testo | md | safe }}
+    {%- if c.sottotitolo %}<p class="lead">{{ c.sottotitolo }}</p>{% endif %}
+    {{ c.testo_2 | md | safe }}
+  </div>
+  {%- if c.citazione %}
+  <p class="lead" style="max-width:950px;margin:3rem auto 0">{{ c.citazione }}</p>
+  {%- endif %}
+</div>
+</section>
+<section>
+<div class="wrap" style="max-width:1100px">
+{%- if c.galleria and c.galleria.length %}
+<h2 class="page-title" style="font-size:2rem">Galleria</h2>
+<div class="gallery">
+  {%- for f in c.galleria %}
+  <button type="button"><img src="{{ f }}" alt="Foto KiKai Dojo {{ loop.index }}" loading="lazy"></button>
+  {%- endfor %}
+</div>
+{%- endif %}
+{%- if c.sede and c.sede.length %}
+<h2 class="page-title" style="font-size:2rem;margin-top:4rem">La sede</h2>
+<div class="gallery">
+  {%- for f in c.sede %}
+  <button type="button"><img src="{{ f }}" alt="La sede {{ loop.index }}" loading="lazy"></button>
+  {%- endfor %}
+</div>
+{%- endif %}
+</div>
+</section>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Foto">
+  <button class="close" type="button" aria-label="Chiudi">×</button>
+  <button class="prev" type="button" aria-label="Precedente">‹</button>
+  <img alt="">
+  <button class="next" type="button" aria-label="Successiva">›</button>
+</div>

@@ -1,0 +1,14 @@
+{
+  "name": "kikai-dojo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve --port 8765"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "js-yaml": "^5.5.0",
+    "markdown-it": "^15.0.3"
+  }
+}

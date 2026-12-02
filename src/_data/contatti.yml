@@ -1,0 +1,27 @@
+sedi:
+  - nome: Sede centrale
+    indirizzo: |-
+      Via Luigi Einaudi 4B - SIECI
+      50065 Sieci FI, Italia
+  - nome: Centro Studi
+    indirizzo: |-
+      Loc. Le Piagge (Vallombrosa)
+      50060 Pelago FI, Italia
+contatti:
+  - corso: Karate Zanshindo / Meditazione
+    telefono: 335 683 6683
+    email: kikai.dojo@libero.it
+  - corso: Taiko
+    telefono: 331 2378461
+    email: duccio91bonciani@gmail.com
+  - corso: Danze
+    telefono: 339 793 7949
+    email: cinzia.bernasconi@alice.it
+cinque_per_mille:
+  mostra: true
+  nome: KI KAI DOJO a.s.d.
+  codice_fiscale: "94071400488"
+mappa:
+  mostra: true
+  latitudine: 43.7868
+  longitudine: 11.3997

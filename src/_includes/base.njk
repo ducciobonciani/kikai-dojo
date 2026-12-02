@@ -1,0 +1,44 @@
+{% from "icone.njk" import social %}<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titolo_pagina or titolo }} | {{ sito.nome }}</title>
+{%- set desc = descrizione or descrizione_breve or sito.sottotitolo %}
+<meta name="description" content="{{ desc | striptags }}">
+<meta property="og:title" content="{{ titolo_pagina or titolo }} | {{ sito.nome }}">
+<meta property="og:description" content="{{ desc | striptags }}">
+<meta property="og:image" content="{{ sito.url }}/img/chisiamo-gruppo.jpg">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;1,300;1,500&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+{%- if not senza_menu %}
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/">{{ sito.nome }}</a>
+    <nav class="site-nav">
+      {%- for v in menu %}
+      <a href="{{ v.url }}"{% if page.url == v.url %} aria-current="page"{% endif %}>{{ v.nome }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+</header>
+{%- endif %}
+<main>
+{{ content | safe }}
+</main>
+<footer class="site-footer">
+  {{ social(sito, true) }}
+  <p class="name">{{ sito.nome_associazione }}</p>
+  <p>{{ sito.sottotitolo }}</p>
+  <p style="margin-top:.8rem">{{ sito.indirizzo_footer }}</p>
+</footer>
+{%- if script %}
+<script src="{{ script }}" defer></script>
+{%- endif %}
+</body>
+</html>

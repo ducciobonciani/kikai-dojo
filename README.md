@@ -1,9 +1,14 @@
-# KiKai Dojo – sito statico
+# KiKai Dojo website
 
-Copia statica di www.kikai-dojo.it (prima su Wix). HTML/CSS puro, nessun build.
+Static site built with [Eleventy](https://www.11ty.dev/) and edited through [Pages CMS](https://pagescms.org/).
 
-- Pagine: `index.html` e una cartella per pagina (`corsi/`, `karate/`, ...)
-- Stile: `style.css` · Galleria: `gallery.js` · Immagini: `img/` · Allegati: `files/`
-- Per modificare un testo: apri l'`index.html` della pagina e cambia il testo.
+- Content: `src/_data/*.yml` (pages) and `src/corsi/*.md` (one file per course)
+- Templates: `src/_includes/`, `src/*.njk` · Styles: `src/style.css`
+- Images: `src/img/` · Documents: `src/files/`
+- CMS forms: `.pages.yml`
 
-Hosting: GitHub Pages (gratis). Ogni push su `main` aggiorna il sito.
+```sh
+npm install
+npm start        # dev server on http://localhost:8765
+npm run build    # output in _site/
+```

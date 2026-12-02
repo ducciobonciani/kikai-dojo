@@ -9,7 +9,14 @@
   --peach: #f9c590;
   --mist: #dde6e8;
   --serif: "Playfair Display", Georgia, serif;
-  --sans: "Jost", "Avenir Next", "Avenir", system-ui, sans-serif;
+  --sans: "MacronFix", "Jost", "Avenir Next", "Avenir", system-ui, sans-serif;
+}
+
+/* Jost draws letters like ō ū ā badly: use a system font just for Latin Extended-A */
+@font-face {
+  font-family: "MacronFix";
+  src: local("Helvetica Neue"), local("Arial"), local("Liberation Sans"), local("DejaVu Sans"), local("Segoe UI");
+  unicode-range: U+0100-017F;
 }
 
 * { box-sizing: border-box; }
@@ -53,7 +60,7 @@ main { animation: fade-in .6s ease both; }
 /* ---------- home ---------- */
 .hero {
   min-height: 100vh; min-height: 100svh;
-  background: linear-gradient(rgba(20,28,20,.3), rgba(20,28,20,.3)), #6f7d68 url(img/tatami.jpg) center/cover no-repeat;
+  background: linear-gradient(rgba(20,28,20,.3), rgba(20,28,20,.3)), #6f7d68 var(--hero, url(/img/tatami.jpg)) center/cover no-repeat;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   color: #fff; text-align: center; padding: 3rem 1rem;
 }
@@ -102,11 +109,19 @@ main { animation: fade-in .6s ease both; }
   background: #fff; border: 1px solid var(--ink); padding: .4rem 1rem; margin: 0;
   font-size: 1.35rem; text-align: center; font-style: normal; width: max-content; max-width: 70%;
 }
-.bg-grey { background: var(--grey); }
-.bg-sand { background: var(--sand); }
-.bg-sky { background: var(--sky); }
-.bg-peach { background: var(--peach); }
+.bg-grigio { background: var(--grey); }
+.bg-sabbia { background: var(--sand); }
+.bg-azzurro { background: var(--sky); }
+.bg-pesca { background: var(--peach); }
 .bg-mist { background: var(--mist); }
+.slot-grigio { --slot-bg: var(--grey); }
+.slot-sabbia { --slot-bg: #b5a383; }
+.slot-azzurro { --slot-bg: #8fc9d6; }
+.slot-pesca { --slot-bg: #d9a571; }
+.card .body p { margin: 0; }
+.course-intro .testo h3 { font-family: var(--sans); font-weight: 500; font-size: 1.3rem; margin: 0 0 .4rem; }
+.slot .note p { margin: 0 0 .6rem; font-weight: 400; }
+.project .testo { text-align: center; }
 
 /* ---------- course page ---------- */
 .course-intro .wrap { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: center; padding: 5rem 1.25rem 4rem; }
@@ -172,4 +187,3 @@ main { animation: fade-in .6s ease both; }
   .hero .title { flex-direction: column; gap: .6rem; }
   .slot .info { width: 85%; }
 }
-.glyph-fix { font-family: "Helvetica Neue", Arial, system-ui, sans-serif; }

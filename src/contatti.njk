@@ -1,0 +1,41 @@
+---
+layout: base.njk
+titolo: Contatti
+descrizione: "Contatti del KiKai Dojo a.s.d.: sede in Via Luigi Einaudi 4B, Sieci (Pontassieve), Centro Studi a Le Piagge (Vallombrosa)."
+permalink: /contatti/
+---
+{%- set c = contatti %}
+<section>
+<div class="wrap">
+<h1 class="page-title">Contatti</h1>
+<hr class="rule">
+<div class="contacts">
+  <div>
+    {%- for s in c.sedi %}
+    <h2{% if not loop.first %} style="margin-top:1.5rem"{% endif %}>{{ s.nome }}</h2>
+    <p>{{ s.indirizzo | escape | nl2br | safe }}</p>
+    {%- endfor %}
+  </div>
+  <div>
+    {%- for k in c.contatti %}
+    <h2{% if not loop.first %} style="margin-top:1.5rem"{% endif %}>{{ k.corso }}</h2>
+    <p>
+      {%- if k.telefono %}<a href="tel:+39{{ k.telefono | replace(' ', '') }}">{{ k.telefono }}</a><br>{% endif %}
+      {%- if k.email %}<a href="mailto:{{ k.email }}">{{ k.email }}</a>{% endif %}
+    </p>
+    {%- endfor %}
+  </div>
+</div>
+{%- if c.cinque_per_mille.mostra %}
+<div class="box5x1000">
+  <p>Se vuoi sostenerci con il</p>
+  <p class="big">5 x 1000</p>
+  <p>nella tua dichiarazione scrivi <strong>{{ c.cinque_per_mille.nome }}</strong><br>Codice Fiscale <strong>{{ c.cinque_per_mille.codice_fiscale }}</strong></p>
+</div>
+{%- endif %}
+{%- if c.mappa.mostra %}
+{%- set lat = c.mappa.latitudine %}{% set lon = c.mappa.longitudine %}
+<iframe class="map" loading="lazy" title="Mappa sede KiKai Dojo" src="https://www.openstreetmap.org/export/embed.html?bbox={{ lon - 0.0085 }}%2C{{ lat - 0.005 }}%2C{{ lon + 0.0085 }}%2C{{ lat + 0.005 }}&amp;layer=mapnik&amp;marker={{ lat }}%2C{{ lon }}"></iframe>
+{%- endif %}
+</div>
+</section>

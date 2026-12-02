@@ -1,0 +1,33 @@
+introduzione: |-
+  La nostra attività non si limita alla pratica quotidiana, ma si completa attraverso lo sviluppo di diversi progetti portati avanti in parallelo.
+  Ogni progetto rappresenta un’opportunità di crescita, confronto e partecipazione attiva.
+  **Scoprili in questa pagina e unisciti a noi per contribuire in prima persona al loro sviluppo.**
+progetti:
+  - titolo: Sayuri Shin Do
+    immagine: /img/sayurishindo.jpg
+    testo: |-
+      Il gruppo performer Sayurishindo è una realtà satellite dell'Associazione KiKai Dojo; **propone spettacoli del tutto originali che uniscono Taiko-percussioni giapponesi, Danze e Karatè.**
+      Lo spettacolo proposto dal gruppo è totalmente inedito. Utilizzando Kata e Bunkai (forme e combattimenti) musicati si rinnova la pratica delle arti marziali nel loro aspetto meno sviscerato: unione tra ciò che è reale e ciò che è spettacolare.
+    bottone_testo: Richiedi uno spettacolo
+    bottone_link: mailto:sayurishindo.taiko@gmail.com?subject=Richiesta%20Spettacolo
+    link_testo: Guarda il video
+    link: https://youtu.be/J1Ei18cWLEU
+  - titolo: Il Suono del Piccolo Giglio del Cuore
+    immagine: /img/libro.jpg
+    testo: |-
+      Questo libretto è una raccolta di poesie e brevi riflessioni curata dalla nostra associazione.
+      Attraverso il linguaggio poetico, il libro invita il lettore a superare il pensiero razionale per avvicinarsi all’essenza della Vita e della Realtà, riscoprendo il silenzio, il movimento e il concetto di Io come parti di un’unica forza vitale.
+      **Un percorso di meditazione e ricerca interiore che richiama lo spirito del Guerriero e l’esperienza diretta come via di conoscenza.**
+    bottone_testo: Acquista il libro
+    bottone_link: https://amzn.eu/d/eYd2ez7
+    link_testo: Leggi l'articolo
+    link: /files/articolo.docx
+  - titolo: Progetto ASIA
+    immagine: /img/progetto-asia.jpg
+    testo: |-
+      Progetto ASIA è un’iniziativa che nasce dal cuore del Ki Kai Dojo per dare forma a uno spazio unico dedicato alle Arti Marziali e alla Meditazione, immerso nella quiete dei boschi di Vallombrosa (Firenze). Un luogo pensato per ritrovare silenzio, presenza e profondità.
+      Partecipa alla nascita del Progetto ASIA. **Il tuo contributo è un passo concreto verso la creazione di un luogo dedicato alla Via, alla meditazione e alla crescita interiore.**
+    bottone_testo: Dona ora
+    bottone_link: https://www.paypal.com/donate?hosted_button_id=HJRDT55MH4R8U
+    link_testo: Scarica il progetto
+    link: /files/progetto-asia.pdf

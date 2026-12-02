@@ -1,0 +1,194 @@
+media:
+  - name: immagini
+    label: Foto
+    input: src/img
+    output: /img
+    categories: [image]
+    rename: safe
+  - name: documenti
+    label: Documenti
+    input: src/files
+    output: /files
+    categories: [document, spreadsheet, compressed]
+    rename: safe
+
+content:
+  - name: corsi
+    label: Corsi
+    type: collection
+    path: src/corsi
+    filename: "{primary}.md"
+    exclude: [corsi.11tydata.js]
+    create:
+      label: Aggiungi un corso
+    view:
+      fields: [titolo, insegnante.nome]
+      primary: titolo
+      sort: [ordine]
+      default:
+        sort: ordine
+        order: asc
+    fields:
+      - name: titolo
+        label: Nome del corso
+        type: string
+        required: true
+      - name: titolo_pagina
+        label: Titolo nella scheda del browser
+        type: string
+        description: Facoltativo. Se vuoto si usa il nome del corso.
+      - name: ordine
+        label: Posizione nella pagina Corsi
+        type: number
+        description: 1 = primo, 2 = secondo...
+        default: 10
+      - name: colore
+        label: Colore
+        type: select
+        options:
+          values:
+            - { value: grigio, label: Grigio }
+            - { value: sabbia, label: Sabbia }
+            - { value: azzurro, label: Azzurro }
+            - { value: pesca, label: Pesca }
+      - name: foto_scheda
+        label: Foto nella pagina Corsi
+        type: image
+      - name: descrizione_breve
+        label: Descrizione breve (pagina Corsi)
+        type: rich-text
+      - name: body
+        label: Testo della pagina del corso
+        type: rich-text
+      - name: insegnante
+        label: Insegnante
+        type: object
+        fields:
+          - { name: nome, label: Nome, type: string }
+          - { name: ruolo, label: Ruolo, type: string, description: "Es. Maestro, Maestra, Istruttore" }
+          - { name: foto, label: Foto, type: image }
+          - { name: email, label: Email, type: string }
+          - { name: oggetto_email, label: Oggetto della mail "Invia una richiesta", type: string }
+          - { name: telefono, label: Telefono, type: string }
+      - name: orari
+        label: Classi e orari
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{nome}"
+        fields:
+          - { name: nome, label: Nome della classe, type: string, description: "Es. Karate bimbi" }
+          - { name: foto, label: Foto, type: image }
+          - { name: luogo, label: Luogo, type: string, default: Via Einaudi - SIECI }
+          - { name: note, label: Note, type: text, description: Facoltativo, compare sotto il luogo }
+          - name: quando
+            label: Giorni e orari
+            type: object
+            list: true
+            fields:
+              - { name: giorno, label: Giorno, type: string, description: "Es. Mercoledì e Venerdì" }
+              - { name: ora, label: Orario, type: string, description: "Es. 17.00 - 18.00" }
+
+  - name: pagine
+    label: Pagine
+    type: group
+    items:
+      - name: home
+        label: Home
+        type: file
+        path: src/_data/home.yml
+        fields:
+          - { name: sfondo, label: Foto di sfondo, type: image }
+          - { name: descrizione_google, label: Descrizione per Google, type: text }
+
+      - name: chisiamo
+        label: Chi siamo
+        type: file
+        path: src/_data/chisiamo.yml
+        fields:
+          - { name: foto_principale, label: Foto in alto, type: image }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: testo, label: Testo (prima parte), type: rich-text }
+          - { name: sottotitolo, label: Frase centrale, type: string }
+          - { name: testo_2, label: Testo (seconda parte), type: rich-text }
+          - { name: citazione, label: Frase finale, type: text }
+          - name: galleria
+            label: Galleria
+            type: image
+            options: { multiple: true }
+          - name: sede
+            label: Foto della sede
+            type: image
+            options: { multiple: true }
+
+      - name: progetti
+        label: Progetti
+        type: file
+        path: src/_data/progetti.yml
+        fields:
+          - { name: introduzione, label: Introduzione, type: rich-text }
+          - name: progetti
+            label: Progetti
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{titolo}"
+            fields:
+              - { name: titolo, label: Titolo, type: string }
+              - { name: immagine, label: Immagine, type: image }
+              - { name: testo, label: Testo, type: rich-text }
+              - { name: bottone_testo, label: Testo del bottone rosso, type: string }
+              - { name: bottone_link, label: Link del bottone rosso, type: string, description: "Indirizzo web, oppure mailto:indirizzo@email.it" }
+              - { name: link_testo, label: Testo del link sotto, type: string }
+              - { name: link, label: Link sotto, type: string, description: "Indirizzo web o file caricato in Documenti (es. /files/progetto.pdf)" }
+
+      - name: contatti
+        label: Contatti
+        type: file
+        path: src/_data/contatti.yml
+        fields:
+          - name: sedi
+            label: Sedi
+            type: object
+            list: true
+            fields:
+              - { name: nome, label: Nome, type: string }
+              - { name: indirizzo, label: Indirizzo, type: text }
+          - name: contatti
+            label: Contatti per corso
+            type: object
+            list: true
+            fields:
+              - { name: corso, label: Corso, type: string }
+              - { name: telefono, label: Telefono, type: string }
+              - { name: email, label: Email, type: string }
+          - name: cinque_per_mille
+            label: 5 x 1000
+            type: object
+            fields:
+              - { name: mostra, label: Mostra il riquadro, type: boolean }
+              - { name: nome, label: Nome da scrivere, type: string }
+              - { name: codice_fiscale, label: Codice fiscale, type: string }
+          - name: mappa
+            label: Mappa
+            type: object
+            fields:
+              - { name: mostra, label: Mostra la mappa, type: boolean }
+              - { name: latitudine, label: Latitudine, type: number }
+              - { name: longitudine, label: Longitudine, type: number }
+
+      - name: sito
+        label: Dati generali (footer e social)
+        type: file
+        path: src/_data/sito.yml
+        fields:
+          - { name: nome, label: Nome breve, type: string }
+          - { name: nome_associazione, label: Nome associazione, type: string }
+          - { name: sottotitolo, label: Sottotitolo, type: string }
+          - { name: indirizzo_footer, label: Indirizzo nel footer, type: string }
+          - { name: url, label: Indirizzo del sito, type: string, readonly: true }
+          - { name: instagram, label: Instagram, type: string }
+          - { name: facebook, label: Facebook, type: string }
+          - { name: youtube, label: YouTube, type: string }

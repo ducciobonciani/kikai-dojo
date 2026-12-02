@@ -1,0 +1,19 @@
+---
+layout: base.njk
+titolo: Home
+senza_menu: true
+permalink: /
+eleventyComputed:
+  descrizione: "{{ home.descrizione_google }}"
+---
+{% from "icone.njk" import social %}
+<section class="hero" style="--hero:url('{{ home.sfondo }}')">
+  <h1 class="title"><span>KiKai</span><img class="logo" src="/img/logo.png" alt=""><span>Dojo</span></h1>
+  <p class="tagline">{{ sito.sottotitolo }}</p>
+  <nav>
+    {%- for v in menu %}
+    <a href="{{ v.url }}">{{ v.nome }}</a>
+    {%- endfor %}
+  </nav>
+  {{ social(sito) }}
+</section>
